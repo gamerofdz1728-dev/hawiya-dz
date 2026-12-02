@@ -5,7 +5,7 @@ const auth=(r,e)=>{let v=r.headers.get('x-admin-token')||'';try{v=decodeURICompo
 export async function onRequestPost({request,env}){
   let d;try{d=await request.json()}catch{return J({error:'bad json'},400)}
   if(!d||!d.name||!/^0[567]\d{8}$/.test(String(d.phone||'')))return J({error:'invalid'},400);
-  const logo=typeof d.logo==='string'&&d.logo.startsWith('data:image/')&&d.logo.length<700000?d.logo:null;
+  const logo=typeof d.logo==='string'&&/^data:(image\/[a-z+]+|application\/pdf);base64,/.test(d.logo)&&d.logo.length<700000?d.logo:null;
   delete d.logo;
   const id='o'+Date.now()+Math.random().toString(36).slice(2,6);
   await env.DB.prepare('INSERT INTO orders (id,at,status,data,logo) VALUES (?,?,?,?,?)')
