@@ -297,7 +297,7 @@ $("#f").onsubmit=async e=>{
   try{await Promise.all([push(d,logo),wait(1400)]);}catch(x){ov("E");return}
   const a=rl();a.unshift(d);sl(a.slice(0,200));
   try{if(db)await db.collection("orders").doc(d.id).set(d)}catch(x){}
-  try{fbq("track","Lead",{value:d.total||0,currency:"DZD",content_name:d.type+" "+d.size,num_items:d.qty},{eventID:d.ref})}catch(x){}
+  try{fbq("track","Lead",{value:d.total||0,currency:"DZD",content_name:d.type+" "+d.size,num_items:d.qty},{eventID:d.ref});fbq("track","Purchase",{value:d.total||0,currency:"DZD",content_name:d.type+" "+d.size,num_items:d.qty},{eventID:"p"+d.ref})}catch(x){}
   $("#ovN").textContent=d.ref;$("#ovSum").innerHTML=sumHTML(E,d.qty);ov("S");
   e.target.reset();$("#inkc").style.display="none";fillDai();syncSize();
  };
